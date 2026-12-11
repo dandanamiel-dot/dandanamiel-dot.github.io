@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join a game — All-In Poker Manager</title>
+    <meta name="description" content="You've been invited to a poker group or game on All-In Poker Manager.">
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .code { font: 700 2.4rem ui-monospace, Menlo, monospace; letter-spacing: .3rem; margin: .5rem 0 1rem; }
+        .center { text-align: center; }
+        .steps li { margin: .4rem 0; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container center">
+        <h1>🃏 All-In Poker Manager</h1>
+        <div id="has-code" class="hidden">
+            <p class="lead" id="kind">You've been invited to join.</p>
+            <div class="code" id="code"></div>
+            <p><a class="button" id="open-app" href="#">Open in the app</a></p>
+            <p><a class="button" href="https://apps.apple.com/app/id6761374655">Get the app on the App Store</a></p>
+            <ol class="steps" style="text-align:left; display:inline-block">
+                <li>Install All-In Poker Manager from the App Store.</li>
+                <li>Tap <strong>Join</strong> on the start screen.</li>
+                <li>Enter the code above.</li>
+            </ol>
+        </div>
+        <div id="no-code" class="hidden">
+            <p class="lead">This invite link is missing its code. Ask your host to share it again, or enter the code under <strong>Join</strong> in the app.</p>
+            <p><a class="button" href="https://apps.apple.com/app/id6761374655">Get the app on the App Store</a></p>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var raw = (params.get('c') || params.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+            var valid = /^[0-9]{6}$/.test(raw) || /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/.test(raw);
+            if (!valid) {
+                document.getElementById('no-code').classList.remove('hidden');
+                return;
+            }
+            var isGame = /^[0-9]{6}$/.test(raw);
+            document.getElementById('kind').textContent = isGame
+                ? "You've been invited to watch a live poker game."
+                : "You've been invited to join a poker group.";
+            document.getElementById('code').textContent = raw;
+            var appURL = 'allinpoker://join/' + raw;
+            document.getElementById('open-app').href = appURL;
+            document.getElementById('has-code').classList.remove('hidden');
+            // Try the app right away; if it isn't installed, the page stays.
+            if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+                window.location.href = appURL;
+            }
+        })();
+    </script>
+</body>
+</html>
