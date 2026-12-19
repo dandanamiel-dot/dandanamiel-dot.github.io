@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מסע בעולם החי 🐾</title>
+<meta name="description" content="לומדים למבחן במדעים: מחלקות בעלי החוליות, חרקים ורכיכות – קריאה, משחק ומבחן עם ציון">
+<meta name="theme-color" content="#00a884">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1e2a32; --muted:#5f6f78; --line:#e3ebee; --card:#fff;
+  --ok:#00b894; --ok-d:#008767; --bad:#ff7675; --bad-d:#d63031;
+  --pri:#00a884; --pri-d:#007a60; --gold:#fdcb6e; --gold-d:#e1a420;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);
+  background:#00a884 linear-gradient(165deg,#00b894 0%,#38c6c0 45%,#74b9ff 100%) fixed;min-height:100vh;
+  padding:16px 12px 40px}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{margin:0 0 8px}
+button{font-family:inherit;cursor:pointer;border:0}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.15);margin-bottom:16px}
+.hidden{display:none!important}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:12px;gap:8px}
+.top .home{background:rgba(255,255,255,.25);color:#fff;border-radius:14px;padding:8px 14px;font-size:16px;font-weight:700}
+.top .sound{background:rgba(255,255,255,.25);color:#fff;border-radius:14px;padding:8px 12px;font-size:18px}
+.stars{font-weight:800;font-size:18px;background:rgba(255,255,255,.25);padding:8px 14px;border-radius:14px}
+
+/* home */
+.hero{text-align:center}
+.hero .big{font-size:64px;line-height:1;margin-bottom:6px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h1{font-size:32px;font-weight:800;color:var(--pri-d)}
+.hero p{color:var(--muted);margin:4px 0 14px;font-size:17px}
+input.name{width:100%;font-family:inherit;font-size:20px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);text-align:center;margin-bottom:6px}
+input.name:focus{outline:none;border-color:var(--pri)}
+.menu{display:grid;gap:12px;margin-top:14px}
+.menu button{display:flex;align-items:center;gap:14px;text-align:right;padding:16px 18px;border-radius:18px;font-size:20px;font-weight:700;color:#fff;
+  box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .1s}
+.menu button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.menu button .ic{font-size:34px}
+.menu button small{display:block;font-weight:400;font-size:14px;opacity:.95}
+.m1{background:linear-gradient(135deg,#0984e3,#74b9ff)}
+.m2{background:linear-gradient(135deg,#e17055,#fdcb6e)}
+.m3{background:linear-gradient(135deg,#6c5ce7,#a29bfe)}
+.progressbar{height:14px;background:#edf2f4;border-radius:10px;overflow:hidden;margin:6px 0}
+.progressbar > div{height:100%;background:linear-gradient(90deg,var(--ok),#55efc4);width:0;transition:width .4s}
+.tiny{font-size:14px;color:var(--muted)}
+
+/* study */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:rgba(255,255,255,.85);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:16px;font-weight:700;position:relative}
+.tab.active{background:#fff;box-shadow:0 0 0 3px var(--gold) inset}
+.tab .done{position:absolute;top:-6px;left:-6px;background:var(--ok);color:#fff;border-radius:50%;width:22px;height:22px;font-size:13px;display:flex;align-items:center;justify-content:center}
+.topic-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.topic-head .emo{font-size:52px}
+.topic-head h2{font-size:26px;color:var(--pri-d)}
+.topic-head .sub{color:var(--muted);font-size:15px}
+.sec{border-radius:16px;padding:14px 16px;margin:12px 0;background:#f6fafb;border-right:6px solid var(--c,#00b894)}
+.sec h3{font-size:19px;display:flex;align-items:center;gap:6px}
+.sec p,.sec li{font-size:17px;line-height:1.65;margin:4px 0}
+.sec ul{padding-inline-start:20px;margin:4px 0}
+b.k{background:linear-gradient(transparent 55%,#ffeaa7 55%);font-weight:800}
+.fact{background:#fff8e1;border:2px dashed var(--gold-d);border-radius:16px;padding:12px 14px;margin:12px 0;font-size:16px;line-height:1.6}
+.cycle{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;margin:8px 0}
+.cycle span.st{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 10px;font-weight:700;font-size:15px;text-align:center}
+.cycle span.st i{display:block;font-style:normal;font-size:26px}
+.cycle .ar{font-size:22px;color:var(--muted)}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.examples span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px;font-weight:500}
+.check{margin-top:16px}
+.check h3{font-size:19px}
+.flip{display:block;width:100%;text-align:right;background:#eef6ff;border:2px solid #cfe4ff;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:16px;color:var(--ink);line-height:1.5}
+.flip .ans{display:none;margin-top:8px;color:var(--ok-d);font-weight:700}
+.flip.open .ans{display:block}
+.flip .hint{font-size:13px;color:var(--muted)}
+.flip.open .hint{display:none}
+.navrow{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:14px;border-radius:16px;font-size:18px;font-weight:700;color:#fff;background:var(--pri);box-shadow:0 4px 0 var(--pri-d)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--pri-d)}
+.btn.gray{background:#b2bec3;box-shadow:0 4px 0 #8395a7}
+.btn.gold{background:var(--gold-d);box-shadow:0 4px 0 #b8860b}
+.btn.purple{background:#6c5ce7;box-shadow:0 4px 0 #4b3cc4}
+.btn.green{background:#25d366;box-shadow:0 4px 0 #128c7e}
+
+/* table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 8px}
+.tbl td{background:#f6fafb;padding:10px;font-size:15px;line-height:1.5;vertical-align:top}
+.tbl td:first-child{border-radius:0 14px 14px 0;font-weight:800;white-space:nowrap}
+.tbl td:last-child{border-radius:14px 0 0 14px}
+
+/* sort game */
+.animal{text-align:center;padding:10px 0 4px}
+.animal .ae{font-size:70px;line-height:1.1}
+.animal .an{font-size:32px;font-weight:800}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.choice{padding:14px 10px;border-radius:16px;font-size:18px;font-weight:700;background:#f1f5f7;color:var(--ink);border:3px solid transparent;box-shadow:0 4px 0 #d5dee2}
+.choice:active{transform:translateY(2px)}
+.choice.right{background:#d4f8ec;border-color:var(--ok);box-shadow:0 4px 0 var(--ok-d)}
+.choice.wrong{background:#ffe1e1;border-color:var(--bad);box-shadow:0 4px 0 var(--bad-d);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.feedback{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.55;display:none}
+.feedback.ok{display:block;background:#e6fbf4;color:#05634b}
+.feedback.no{display:block;background:#fff0f0;color:#8a1f1f}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:700;margin-bottom:8px}
+.qtext{font-size:22px;font-weight:700;line-height:1.45;margin:8px 0 4px}
+.qtopic{display:inline-block;font-size:13px;background:#eef6ff;color:#0a5ea8;padding:3px 10px;border-radius:999px;font-weight:700}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{text-align:right;padding:14px 16px;border-radius:16px;font-size:18px;background:#f1f5f7;color:var(--ink);border:3px solid transparent;box-shadow:0 4px 0 #d5dee2;line-height:1.45}
+.opt.right{background:#d4f8ec;border-color:var(--ok)}
+.opt.wrong{background:#ffe1e1;border-color:var(--bad);animation:shake .35s}
+.opt:disabled{cursor:default}
+
+/* results */
+.score{text-align:center}
+.score .ring{width:170px;height:170px;border-radius:50%;margin:8px auto 10px;display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(var(--c,#00b894) calc(var(--p,0)*1%),#edf2f4 0)}
+.score .ring div{width:132px;height:132px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score .ring b{font-size:46px;font-weight:800;line-height:1}
+.score .msg{font-size:22px;font-weight:800;margin:6px 0}
+.review{margin-top:10px}
+.review .item{background:#fff6f6;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px;line-height:1.55;border-right:5px solid var(--bad)}
+.review .item .yours{color:var(--bad-d)}
+.review .item .corr{color:var(--ok-d);font-weight:700}
+.sharebox{display:grid;gap:10px;margin-top:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2d3436;color:#fff;padding:12px 18px;border-radius:14px;font-size:16px;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* confetti */
+.conf{position:fixed;top:-40px;font-size:28px;z-index:40;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.15)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <button class="home" id="homeBtn">🏠 בית</button>
+    <div class="stars" id="starsBox">⭐ 0</div>
+    <button class="sound" id="soundBtn" aria-label="צלילים">🔊</button>
+  </div>
+
+  <!-- HOME -->
+  <section id="scrHome">
+    <div class="card hero">
+      <div class="big">🦁🐸🐢</div>
+      <h1>מסע בעולם החי</h1>
+      <p>לומדים למבחן במדעים – בעלי חוליות, חרקים ורכיכות</p>
+      <input class="name" id="nameInp" placeholder="מה השם שלך? ✏️" maxlength="20">
+      <div class="tiny" style="margin-top:10px">התקדמות בקריאה</div>
+      <div class="progressbar"><div id="homeProg"></div></div>
+      <div class="tiny" id="homeProgTxt"></div>
+      <div class="menu">
+        <button class="m1" data-go="study"><span class="ic">📖</span><span>לומדים את החומר<small>8 נושאים קצרים עם "בדקי את עצמך"</small></span></button>
+        <button class="m2" data-go="sort"><span class="ic">🎯</span><span>משחק: לאיזו קבוצה אני שייך?<small>חימום כיפי לפני המבחן</small></span></button>
+        <button class="m3" data-go="quiz"><span class="ic">📝</span><span>מבחן מסכם עם ציון<small>20 שאלות – ובסוף שולחים לאמא/אבא</small></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDY -->
+  <section id="scrStudy" class="hidden">
+    <div class="tabs" id="tabs"></div>
+    <div class="card" id="topicCard"></div>
+  </section>
+
+  <!-- SORT GAME -->
+  <section id="scrSort" class="hidden">
+    <div class="card">
+      <div class="qhead"><span id="sortCount"></span><span id="sortScore"></span></div>
+      <div class="progressbar"><div id="sortProg"></div></div>
+      <div class="animal"><div class="ae" id="sortEmoji"></div><div class="an" id="sortName"></div>
+        <div class="tiny">לאיזו קבוצה אני שייך?</div></div>
+      <div class="choices" id="sortChoices"></div>
+      <div class="feedback" id="sortFb"></div>
+      <div class="navrow"><button class="btn hidden" id="sortNext">הבא ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="scrQuiz" class="hidden">
+    <div class="card">
+      <div class="qhead"><span id="qCount"></span><span id="qScore"></span></div>
+      <div class="progressbar"><div id="qProg"></div></div>
+      <span class="qtopic" id="qTopic"></span>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="feedback" id="qFb"></div>
+      <div class="navrow"><button class="btn hidden" id="qNext">השאלה הבאה ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="scrResult" class="hidden">
+    <div class="card score">
+      <div class="ring" id="ring"><div><b id="resNum">0</b><span class="tiny">מתוך 100</span></div></div>
+      <div class="msg" id="resMsg"></div>
+      <div class="tiny" id="resDetail"></div>
+      <div class="sharebox">
+        <button class="btn green" id="shareBtn">📤 שליחת התוצאה לאמא/אבא</button>
+        <button class="btn purple" id="againBtn">🔁 מבחן חדש</button>
+        <button class="btn gray" id="toStudyBtn">📖 חזרה על החומר</button>
+      </div>
+    </div>
+    <div class="card review hidden" id="reviewCard">
+      <h3>🔍 בואי נלמד מהטעויות</h3>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== CONTENT ================== */
+const TOPICS = [
+ {id:'intro', emo:'🦴', name:'בעלי חוליות', color:'#636e72', sub:'5 מחלקות – מפה כללית',
+  html:`
+  <div class="sec" style="--c:#636e72"><h3>🗺️ חמש המחלקות של בעלי החוליות</h3>
+   <p>לבעלי החוליות יש <b class="k">עמוד שדרה</b> (חוליות). מחלקים אותם ל-5 מחלקות לפי המאפיינים שלהם:</p>
+   <table class="tbl">
+    <tr><td>🐟 דגים</td><td><b class="k">בעלי סנפירים</b>, נושמים במים בעזרת <b class="k">זימים</b>.<br>דוגמאות: כריש, צלופח</td></tr>
+    <tr><td>🐸 דו־חיים</td><td>העור <b class="k">חשוף, דק ולח</b>.<br>דוגמאות: טריטון, אילנית</td></tr>
+    <tr><td>🦎 זוחלים</td><td><b class="k">רגליים קצרות או מנוונות</b>, הגוף מכוסה <b class="k">עור יבש וקשקשים</b>.<br>דוגמאות: זיקית, צב</td></tr>
+    <tr><td>🐦 עופות</td><td>הגוף מכוסה <b class="k">נוצות</b>, בעלי <b class="k">מקור</b>.<br>דוגמאות: פשוש, עורב, תרנגולת</td></tr>
+    <tr><td>🐭 יונקים</td><td>בעלי <b class="k">שיער (פרווה)</b>, בדרך כלל בעלי <b class="k">אפרכסות</b> אוזניים, <b class="k">מיניקים</b> את הצאצאים בחלב.<br>דוגמאות: עטלף, אדם, כלב</td></tr>
+   </table></div>
+  <div class="fact">💡 <b>טריק לזכירה:</b> מה מכסה את הגוף? דגים – קשקשים וסנפירים 🐟 | דו־חיים – עור לח 💧 | זוחלים – עור יבש וקשקשים 🏜️ | עופות – נוצות 🪶 | יונקים – שיער ופרווה 🧸</div>`,
+  checks:[['לאיזו מחלקה שייך האדם?','ליונקים! 🧑'],['איזו מחלקה מכוסה בנוצות?','העופות 🪶'],['מה מכסה את גוף הזוחלים?','עור יבש וקשקשים']]},
+
+ {id:'fish', emo:'🐟', name:'דגים', color:'#0984e3', sub:'מחלקת הדגים',
+  html:`
+  <div class="sec" style="--c:#0984e3"><h3>🌊 סביבת חיים</h3><p>הדגים חיים <b class="k">במים</b> – בים, באגמים ובנחלים.</p></div>
+  <div class="sec" style="--c:#0984e3"><h3>🔎 מאפיינים</h3>
+   <ul><li>בעלי <b class="k">סנפירים</b> – בעזרתם הם שוחים.</li>
+   <li>נושמים במים בעזרת <b class="k">זימים</b>.</li></ul>
+   <div class="examples"><span>🦈 כריש</span><span>צלופח</span></div></div>
+  <div class="fact">💡 <b>שימי לב:</b> הלוויתן והדולפין חיים בים וצורתם דומה לדג – אבל הם <b>יונקים</b>! הם מיניקים את הגורים שלהם בחלב.</div>`,
+  checks:[['במה נושמים הדגים?','בעזרת זימים'],['האם הדולפין הוא דג?','לא! הדולפין הוא יונק ימי 🐬']]},
+
+ {id:'amph', emo:'🐸', name:'דו־חיים', color:'#00b894', sub:'מחלקת הדו־חיים',
+  html:`
+  <div class="sec" style="--c:#00b894"><h3>🏞️ סביבת חיים</h3>
+   <p>הדו־חיים חיים במהלך חייהם ב<b class="k">שתי סביבות חיים</b>: <b class="k">במים</b> ו<b class="k">מחוץ למים</b> – ומכאן השם "דו־חיים"!</p>
+   <ul><li>סביבת החיים של ה<b class="k">ראשנים</b> (הצעירים) היא <b class="k">המים</b>. שם הם ניזונים, מתרבים, מפרישים ונושמים.</li>
+   <li>הבוגרים חיים מחוץ למים, אבל <b class="k">קרוב לגופי מים</b> – אגם, נחל, ביצה, שלולית.</li></ul>
+   <p>בארץ יש רק <b class="k">שישה מינים</b> של דו־חיים: טריטון הפסים, סלמנדרה כתומה, צפרדע הנחלים, אילנית ירוקה, קרפדה ירוקה וחפרית עין החתול.</p></div>
+  <div class="sec" style="--c:#00b894"><h3>🔎 מאפיינים</h3>
+   <ul><li>דו־חיים <b class="k">מתרבים במים</b>. מהביצים בוקעים צאצאים שנקראים <b class="k">ראשנים</b>.</li>
+   <li>לראשן יש <b class="k">מראה דמוי דג</b>: הוא מתנועע במים בעזרת <b class="k">זנב</b> ונושם, כמו הדגים, בעזרת <b class="k">זימים</b>. רוב הראשנים אוכלי <b class="k">צמחים</b>.</li>
+   <li>לבוגרים יש <b class="k">עור ערום ולח</b>. מהעור מופרש <b class="k">ריר</b> שמרטיב את העור ומאפשר נשימה.</li>
+   <li>הבוגרים נושמים בעזרת <b class="k">ריאות</b> וגם <b class="k">דרך העור הלח</b>.</li>
+   <li>כל הבוגרים הם <b class="k">אוכלי בשר</b> – טורפים זבובים וחרקים אחרים.</li></ul>
+   <div class="examples"><span>🐸 צפרדע</span><span>קרפדה</span><span>סלמנדרה</span><span>טריטון</span><span>אילנית</span></div></div>
+  <div class="sec" style="--c:#00b894"><h3>🔄 גלגול בדו־חיים</h3>
+   <div class="cycle"><span class="st"><i>🥚</i>שרשרות ביצים</span><span class="ar">⬅</span><span class="st"><i>〰️</i>ראשנים</span><span class="ar">⬅</span><span class="st"><i>🦵</i>ראשן שצמחו לו רגליים</span><span class="ar">⬅</span><span class="st"><i>🐸</i>בוגר</span></div>
+   <p>הראשנים גדלים וצורתם משתנה: <b class="k">הזנב נעלם, הרגליים צומחות, הזימים נעלמים, הריאות מתפתחות</b>. לתופעה הזו קוראים <b class="k">גלגול</b>.</p></div>
+  <div class="sec" style="--c:#00b894"><h3>👫 דו־חיים ואדם</h3><p>בני האדם <b class="k">לא ביית</b>ו דו־חיים. יש ארצות שבהן מקובל לאכול דו־חיים – <b class="k">צרפת</b> למשל.</p></div>`,
+  checks:[['איך נקראים הצעירים של הדו־חיים?','ראשנים'],['במה נושם הראשן?','בזימים – כמו דג'],['במה נושם דו־חי בוגר?','בריאות וגם דרך העור הלח'],['מה אוכלים הבוגרים?','בשר – זבובים וחרקים'],['כמה מיני דו־חיים יש בארץ?','שישה']]},
+
+ {id:'rept', emo:'🦎', name:'זוחלים', color:'#e17055', sub:'מחלקת הזוחלים',
+  html:`
+  <div class="sec" style="--c:#e17055"><h3>🏜️ סביבת חיים</h3>
+   <p>הזוחלים חיים בסביבות חיים מגוונות <b class="k">ביבשה</b>: במחילות, מתחת לסלעים, על עצים ועל מבנים. יש מינים שחיים גם <b class="k">בתוך המים</b> – ים, נחל או נהר.</p>
+   <p>הזוחלים פעילים בעיקר <b class="k">בעונות החמות</b>. בחורף הם נמצאים לרוב <b class="k">בתרדמה</b> 😴.</p></div>
+  <div class="sec" style="--c:#e17055"><h3>🔎 מאפיינים</h3>
+   <ul><li>כל הזוחלים נעים כש<b class="k">גופם קרוב מאוד לקרקע או נוגע בה</b> (חוץ מזוחלי ים) – ומכאן השם <b class="k">זוחלים</b>.</li>
+   <li>עור הגוף <b class="k">יבש ומכוסה בקשקשים</b>. העור <b class="k">מגן עליהם מפני התייבשות</b>.</li>
+   <li>העור <b class="k">אינו מסוגל לגדול</b>, לכן אצל זוחלים רבים קיימת <b class="k">התנשלות</b>: החלפת העור החיצוני הישן בעור חדש וגדול יותר 🐍.</li>
+   <li>נושמים בעזרת <b class="k">ריאות</b>.</li>
+   <li>רובם <b class="k">טורפים</b> (נחשים ולטאות), וחלקם <b class="k">אוכלי צמחים</b> (צב היבשה).</li>
+   <li>רובם מתרבים על ידי <b class="k">הטלת ביצים</b>, וחלקם על ידי <b class="k">השרצה</b>.</li>
+   <li>יש להם <b class="k">רגליים קצרות</b> – ויש כאלה ש<b class="k">חסרי רגליים</b> כמו הנחש.</li></ul>
+   <div class="examples"><span>🦎 חרדון מצוי</span><span>🐍 נחש צפע</span><span>🐢 צב היבשה</span><span>🦎 זיקית</span></div></div>
+  <div class="fact">⚠️ <b>מלכודות במבחן:</b><br>❌ "כל מי שזוחל על הקרקע שייך לזוחלים" – לא נכון! (למשל חלזון או תולעת)<br>❌ "כל הזוחלים חסרי רגליים כמו הנחש" – לא נכון! ללטאה ולצב יש רגליים.<br>❌ "הזוחלים קולטים חמצן מהמים" – לא נכון! הם נושמים בריאות.<br>✅ "הזוחלים משילים את עורם כי העור היבש אינו מסוגל לגדול" – נכון!</div>`,
+  checks:[['למה קוראים להם "זוחלים"?','כי הם נעים כשגופם קרוב מאוד לקרקע או נוגע בה'],['מהי התנשלות?','החלפת העור הישן בעור חדש וגדול יותר'],['מה עושים הזוחלים בחורף?','רובם נמצאים בתרדמה'],['תני דוגמה לזוחל שאוכל צמחים','צב היבשה 🐢']]},
+
+ {id:'birds', emo:'🐦', name:'עופות', color:'#fdcb6e', sub:'מחלקת העופות',
+  html:`
+  <div class="sec" style="--c:#e1a420"><h3>🌳 סביבת חיים</h3>
+   <p>אפשר למצוא עופות בסביבות מגוונות: בחוף הים וביבשה, בין שיחים, על העצים, בשדות, בצוקים גבוהים, על גגות בתים ועוד.</p></div>
+  <div class="sec" style="--c:#e1a420"><h3>🔎 מאפיינים</h3>
+   <ul><li>הגוף מכוסה <b class="k">נוצות</b>. הנוצות <b class="k">מגנות על העור ושומרות על חום הגוף</b>. נוצות הכנפיים <b class="k">מאפשרות לעוף</b>.</li>
+   <li>כל העופות נושמים אוויר בעזרת <b class="k">ריאות בלבד</b>.</li>
+   <li>איברי התנועה: <b class="k">זוג כנפיים וזוג רגליים</b>. הכנפיים לתעופה, הרגליים להליכה, ריצה, שחייה, אחיזה, טיפוס ועוד.</li></ul></div>
+  <div class="sec" style="--c:#e1a420"><h3>🦶 רגליים מותאמות</h3>
+   <ul><li>🦆 <b class="k">ברכייה</b> (סוג של ברווז) – <b class="k">קרומי שחייה</b> בין האצבעות שמאפשרים לה לשחות.</li>
+   <li>🦅 <b class="k">בז</b> – רגליים חזקות ואצבעות ארוכות עם <b class="k">טפרים חדים</b> שבעזרתן הוא תופס את הטרף וממית אותו.</li></ul></div>
+  <div class="sec" style="--c:#e1a420"><h3>👄 מקור מותאם</h3>
+   <p>לכל העופות יש <b class="k">מקור</b> שמשמש בעיקר <b class="k">להשגת מזון</b>. צורת המקור מותאמת לסוג המזון:</p>
+   <ul><li>🐟 <b class="k">אנפה</b> – מקור <b class="k">ארוך</b> שמאפשר לה לחטט במים ולחפש דגים וצפרדעים.</li>
+   <li>🌾 <b class="k">דרור</b> – מקור <b class="k">קצר ועבה</b> שמאפשר לו לאכול זרעים קשים.</li>
+   <li>🦉 <b class="k">תנשמת</b> (עוף דורס) – מקור <b class="k">בצורת וו</b> שמאפשר לה לקרוע חתיכות בשר מהטרף.</li></ul></div>
+  <div class="sec" style="--c:#e1a420"><h3>🥚 רבייה – מחזור החיים של הירגזי</h3>
+   <p>כל העופות מתרבים באמצעות <b class="k">הטלת ביצים</b> שהם <b class="k">דוגרים</b> עליהן. מהביצים בוקעים <b class="k">גוזלים</b>.</p>
+   <div class="cycle"><span class="st"><i>🪺</i>איסוף זרדים לקן</span><span class="ar">⬅</span><span class="st"><i>🥚</i>ביצים בקן</span><span class="ar">⬅</span><span class="st"><i>🐣</i>בקיעת גוזלים</span><span class="ar">⬅</span><span class="st"><i>🐥</i>הגוזלים גדלו</span><span class="ar">⬅</span><span class="st"><i>🐦</i>עוזבים את הקן</span></div></div>`,
+  checks:[['מה תפקיד הנוצות?','מגנות על העור, שומרות על חום הגוף, ונוצות הכנפיים מאפשרות לעוף'],['במה נושמים העופות?','בריאות בלבד'],['לאיזה עוף מקור בצורת וו ולמה?','לתנשמת – כדי לקרוע בשר מהטרף'],['מה מיוחד ברגלי הברכייה?','קרומי שחייה בין האצבעות']]},
+
+ {id:'mamm', emo:'🐭', name:'יונקים', color:'#a29bfe', sub:'מחלקת היונקים',
+  html:`
+  <div class="sec" style="--c:#6c5ce7"><h3>🌍 סביבת חיים</h3>
+   <p>יונקים נמצאים <b class="k">כמעט בכל מקום</b>: ביער ובחורש, בים ובנחל, במדבר ואפילו בקטבים.</p>
+   <ul><li>הקבוצה הגדולה ביותר של היונקים היא <b class="k">המכרסמים</b> – כמו עכברים וחולדות 🐀.</li>
+   <li>קבוצה גדולה נוספת: <b class="k">העטלפים</b> 🦇 – בעלי כושר תעופה מעולה.</li>
+   <li><b class="k">הלוויתנים והדולפינים</b> הם <b class="k">יונקים ימיים</b> 🐋 – צורת גופם מאפשרת להם לשחות במים בדומה לדגים.</li></ul></div>
+  <div class="sec" style="--c:#6c5ce7"><h3>🔎 מאפיינים</h3>
+   <ul><li>יונקים יכולים להיות קטנים מאוד, בינוניים או ענקיים. הם בעלי החיים <b class="k">המפותחים והנבונים ביותר</b>. גם <b class="k">האדם</b> שייך ליונקים!</li>
+   <li>⭐ <b>הסימן החשוב ביותר:</b> הנקבות <b class="k">ממליטות</b> (אצל האדם – יולדות) את הגורים לאחר <b class="k">היריון</b> בגוף האם, ו<b class="k">מיניקות</b> אותם בחלב. הגורים <b class="k">יונקים חלב</b> – ומכאן השם!</li>
+   <li>אצל רובם הגוף מכוסה <b class="k">שיער (פרווה)</b> שמגן על הגוף. בסביבה <b class="k">קרה</b> – פרווה <b class="k">עבה</b> ששומרת על חום הגוף (הדוב הלבן 🐻‍❄️). בסביבה <b class="k">חמה</b> – פרווה <b class="k">דקה</b>.</li>
+   <li>בדרך כלל יש להם אוזניים בולטות – <b class="k">אפרכסות אוזן</b> 👂.</li>
+   <li>צורת התנועה הנפוצה ביותר: <b class="k">הליכה על ארבע רגליים</b>.</li></ul></div>
+  <div class="sec" style="--c:#6c5ce7"><h3>🍽️ מזון</h3>
+   <ul><li>🥕 <b class="k">ניזונים מצמחים</b>: הארנבת והפיל</li>
+   <li>🥩 <b class="k">ניזונים מבשר</b>: השועל והנמייה</li>
+   <li>🍽️ <b class="k">אוכלי כל</b>: העכבר והחזיר</li></ul>
+   <div class="examples"><span>🦇 עטלף</span><span>🧑 אדם</span><span>🐕 כלב</span><span>🐐 עז</span><span>🐈 חתול</span><span>🐬 דולפין</span></div></div>`,
+  checks:[['מהו הסימן החשוב ביותר של היונקים?','הנקבות ממליטות גורים ומיניקות אותם בחלב'],['מהי הקבוצה הגדולה ביותר של היונקים?','המכרסמים'],['מהן אפרכסות?','אוזניים בולטות'],['למה לדוב הלבן פרווה עבה?','כי הוא חי בסביבה קרה והפרווה שומרת על חום הגוף'],['תני דוגמה ליונק אוכל כל','העכבר או החזיר']]},
+
+ {id:'ins', emo:'🐝', name:'חרקים', color:'#00cec9', sub:'מחלקת החרקים',
+  html:`
+  <div class="sec" style="--c:#00a8a3"><h3>🔎 סימני המחלקה</h3>
+   <ul><li>גוף החרק קטן בדרך כלל, ו<b class="k">מחולק לשלושה חלקים: ראש, חזה ובטן</b>.</li>
+   <li>לחרקים יש <b class="k">שש רגליים</b>.</li>
+   <li>בראש יש <b class="k">זוג עיניים וזוג מחושים</b>.</li></ul>
+   <div class="fact" style="margin-bottom:0">🧠 <b>לזכור:</b> 3 חלקים 🔹 6 רגליים 🔹 2 עיניים 🔹 2 מחושים</div></div>
+  <div class="sec" style="--c:#00a8a3"><h3>🦋 גלגול מלא – טוואי המשי</h3>
+   <p>רוב החרקים מתפתחים בתהליך שנקרא <b class="k">גלגול מלא</b>:</p>
+   <div class="cycle"><span class="st"><i>🥚</i>ביצים</span><span class="ar">⬅</span><span class="st"><i>🐛</i>זחלים</span><span class="ar">⬅</span><span class="st"><i>🫘</i>גולם</span><span class="ar">⬅</span><span class="st"><i>🦋</i>חרק בוגר</span></div>
+   <p>נקבת החרק מטילה <b class="k">ביצים</b> ⬅ מהביצים בוקעים <b class="k">זחלים</b> ⬅ הזחל אוכל, גדל והופך ל<b class="k">גולם</b> ⬅ מהגולם בוקע חרק <b class="k">בוגר שאינו גדל עוד</b>. הנקבה הבוגרת מטילה ביצים ומחזור החיים מתחיל מחדש.</p></div>
+  <div class="sec" style="--c:#00a8a3"><h3>👫 החרקים והאדם</h3>
+   <ul><li>חרקי בר מביאים <b class="k">תועלת</b> לאדם: הם ניזונים מחרקים מזיקים שפוגעים בגידולים חקלאיים, הם <b class="k">מאביקים פרחים</b> ובכך עוזרים ליצירת הפירות.</li>
+   <li>מהזחלים של <b class="k">טוואי המשי</b> מייצרים את <b class="k">סיב המשי</b> הטבעי שממנו מכינים בגדים.</li>
+   <li>האדם מגדל את <b class="k">דבורת הדבש</b> 🍯. הדבורות מייצרות בכוורת דבש מ<b class="k">אבקת הפרחים והצוף</b> שהן אוספות.</li></ul></div>
+  <div class="sec" style="--c:#00a8a3"><h3>📚 מילון</h3>
+   <p><b class="k">גלגול</b>: תופעה שבה בעלי חיים יוצאים לאוויר העולם כשהם <b class="k">שונים מאוד מהוריהם</b>. הצאצאים גדלים ומתפתחים ועוברים שינויים רבים בצורתם, בתזונתם, במבנה גופם ובסביבת החיים שלהם.</p></div>
+  <div class="fact">💡 גם לדו־חיים יש גלגול! ראשן ⬅ צפרדע. וגם לחרקים: זחל ⬅ גולם ⬅ פרפר.</div>`,
+  checks:[['לכמה חלקים מחולק גוף החרק?','לשלושה: ראש, חזה ובטן'],['כמה רגליים יש לחרק?','שש'],['מה הסדר בגלגול מלא?','ביצה ⬅ זחל ⬅ גולם ⬅ בוגר'],['מה מקבלים מטוואי המשי?','סיב משי להכנת בגדים'],['מהו גלגול?','בעלי חיים שנולדים שונים מאוד מהוריהם ועוברים שינויים רבים']]},
+
+ {id:'moll', emo:'🐌', name:'רכיכות', color:'#fd79a8', sub:'קבוצת הרכיכות',
+  html:`
+  <div class="sec" style="--c:#e84393"><h3>🌊 סביבת חיים</h3>
+   <p>קבוצת הרכיכות כוללת בין השאר את <b class="k">החלזונות, הצדפות והדיונונים</b>.</p>
+   <p>רוב מיני הרכיכות חיים <b class="k">במי הים</b>, ורק מעטים חיים <b class="k">במים מתוקים וביבשה</b>.</p>
+   <p>הקבוצה המוכרת ביותר היא <b class="k">החלזונות</b> – יש מהם בים, במים מתוקים וביבשה.</p></div>
+  <div class="sec" style="--c:#e84393"><h3>🔎 מאפיינים</h3>
+   <ul><li>גופן של הרכיכות <b class="k">רך</b> והן <b class="k">חסרות שלד פנימי</b> – ומכאן שמן <b class="k">רכיכות</b>.</li>
+   <li>🐚 ל<b class="k">צדפות</b> יש <b class="k">שתי קשוות</b> המגנות על גופן הרך.</li>
+   <li>🦑 ל<b class="k">דיונונים</b> <b class="k">אין כיסוי גוף</b>, הם <b class="k">זריזים מאוד</b> ובעלי <b class="k">זרועות ציד חזקות</b>.</li>
+   <li>🐌 המוכרת ביותר מבין החלזונות היא <b class="k">קבוצת השבלולים</b>.</li></ul>
+   <div class="examples"><span>🐚 צדפות</span><span>🦑 דיונון</span><span>🐌 שבלולים</span></div></div>`,
+  checks:[['באילו סביבות חיים נמצא רכיכות?','רובן בים, מעטות במים מתוקים וביבשה'],['מי שייך לרכיכות?','חלזונות, צדפות ודיונונים'],['למה קוראים להן רכיכות?','כי גופן רך וחסר שלד פנימי'],['מה מגן על גוף הצדפה?','שתי קשוות']]}
+];
+
+/* ---------- quiz bank ---------- */
+const Q = [
+ // intro / classification
+ ['intro','לאיזו מחלקה שייך האדם?',['יונקים','עופות','זוחלים','דו־חיים'],0,'האדם הוא יונק – אמהות יולדות ומיניקות.'],
+ ['intro','איזו מחלקה מאופיינת בעור חשוף, דק ולח?',['דו־חיים','זוחלים','דגים','עופות'],0,'לדו־חיים עור חשוף, דק ולח.'],
+ ['intro','אילנית וטריטון שייכים ל...',['דו־חיים','זוחלים','דגים','חרקים'],0,'אילנית וטריטון הם דוגמאות לדו־חיים.'],
+ ['intro','זיקית וצב שייכים ל...',['זוחלים','דו־חיים','יונקים','רכיכות'],0,'זיקית וצב הם זוחלים – עור יבש וקשקשים.'],
+ // fish
+ ['fish','במה נושמים הדגים?',['בזימים','בריאות','דרך העור','בריאות ובזימים'],0,'הדגים נושמים במים בעזרת זימים.'],
+ ['fish','מי מהבאים אינו דג?',['דולפין','כריש','צלופח','דג זהב'],0,'הדולפין הוא יונק ימי – הוא מיניק את גוריו בחלב.'],
+ ['fish','מה מאפיין את הדגים?',['בעלי סנפירים ונושמים בזימים','מכוסים נוצות ובעלי מקור','בעלי פרווה ומיניקים','עור יבש וקשקשים ורגליים קצרות'],0,'הדגים בעלי סנפירים ונושמים במים בעזרת זימים.'],
+ // amphibians
+ ['amph','איך נקראים הצאצאים שבוקעים מביצי הדו־חיים?',['ראשנים','זחלים','גוזלים','גורים'],0,'מביצי הדו־חיים בוקעים ראשנים.'],
+ ['amph','כיצד נושמים הראשנים?',['בעזרת זימים, כמו דגים','בעזרת ריאות','רק דרך העור','בעזרת ריאות ועור'],0,'לראשן מראה דמוי דג – והוא נושם בזימים.'],
+ ['amph','כיצד נושמים הדו־חיים הבוגרים?',['בעזרת ריאות וגם דרך העור הלח','רק בעזרת זימים','רק בעזרת ריאות','רק דרך העור'],0,'הבוגרים קולטים חמצן בריאות וגם דרך העור הלח.'],
+ ['amph','מה אוכלים הדו־חיים הבוגרים?',['בשר – זבובים וחרקים','רק צמחים','אצות','זרעים קשים'],0,'כל הבוגרים אוכלי בשר. (הראשנים הם בדרך כלל אוכלי צמחים.)'],
+ ['amph','למה קוראים לדו־חיים בשם הזה?',['כי הם חיים בשתי סביבות: במים ומחוץ למים','כי הם חיים פעמיים','כי יש להם שני ראשים','כי הם אוכלים צמחים ובשר'],0,'במהלך חייהם הם חיים בשתי סביבות – במים ומחוץ למים.'],
+ ['amph','מה קורה לראשן בתהליך הגלגול?',['הזנב נעלם, רגליים צומחות, הזימים נעלמים והריאות מתפתחות','צומחות לו נוצות וכנפיים','הוא הופך לגולם','צומח לו זנב ארוך יותר'],0,'זה הגלגול בדו־חיים: ראשן ⬅ בוגר.'],
+ ['amph','כמה מינים של דו־חיים יש בארץ?',['שישה','שלושה','עשרים','מאה'],0,'בארצנו יש רק שישה מינים של דו־חיים.'],
+ ['amph','מה תפקיד הריר שמופרש מעור הדו־חי?',['מרטיב את העור ומאפשר נשימה','מגן מפני התייבשות כמו קשקשים','עוזר לעוף','מחמם את הגוף'],0,'הריר מרטיב את העור ומאפשר נשימה דרכו.'],
+ // reptiles
+ ['rept','למה הזוחלים נקראים כך?',['כי הם נעים כשגופם קרוב מאוד לקרקע או נוגע בה','כי כולם חסרי רגליים','כי הם חיים במחילות','כי הם זזים לאט'],0,'הם נעים כשגופם קרוב לקרקע או נוגע בה.'],
+ ['rept','מה התפקיד של העור היבש והקשקשים של הזוחלים?',['מגן עליהם מפני התייבשות','עוזר להם לנשום','שומר על חום הגוף כמו פרווה','עוזר להם לשחות'],0,'העור היבש והקשקשים מגנים מפני התייבשות.'],
+ ['rept','מהי "התנשלות"?',['החלפת העור הישן בעור חדש וגדול יותר','שינה בחורף','הטלת ביצים','בקיעה מהביצה'],0,'בהתנשלות הזוחל מחליף את העור החיצוני הישן בעור חדש וגדול יותר.'],
+ ['rept','מדוע זוחלים רבים מתנשלים?',['כי העור שלהם אינו מסוגל לגדול','כי קר להם','כי הם רוצים להחליף צבע','כי העור נרטב'],0,'העור של הזוחלים אינו מסוגל לגדול – לכן מחליפים אותו.'],
+ ['rept','מה עושים רוב הזוחלים בחורף?',['נמצאים בתרדמה','נודדים לארצות חמות','מטילים ביצים','מגדלים פרווה'],0,'הזוחלים פעילים בעונות החמות, ובחורף לרוב בתרדמה.'],
+ ['rept','בעזרת מה קולטים הזוחלים חמצן?',['ריאות','זימים','העור','מחושים'],0,'הזוחלים קולטים חמצן מהאוויר בעזרת ריאות.'],
+ ['rept','נכון או לא נכון: "כל מי שזוחל על הקרקע שייך לקבוצת הזוחלים"',['לא נכון','נכון'],0,'לא נכון! למשל חלזון זוחל על הקרקע – אבל הוא רכיכה.'],
+ ['rept','נכון או לא נכון: "כל הזוחלים חסרי רגליים כמו הנחש"',['לא נכון','נכון'],0,'לא נכון! ללטאות ולצבים יש רגליים קצרות.'],
+ ['rept','איזה מהזוחלים הבאים אוכל צמחים?',['צב היבשה','נחש צפע','חרדון מצוי','זיקית'],0,'צב היבשה הוא אוכל צמחים. רוב הזוחלים טורפים.'],
+ ['rept','כיצד מתרבים רוב הזוחלים?',['בהטלת ביצים','בהמלטה והנקה','בגלגול במים','בחלוקה'],0,'רובם מטילים ביצים, וחלקם מתרבים על ידי השרצה.'],
+ // birds
+ ['birds','מה התפקיד של הנוצות?',['מגנות על העור, שומרות על חום הגוף ומאפשרות לעוף','עוזרות לנשום','מגנות מפני התייבשות כמו קשקשים','עוזרות לחפש מזון'],0,'הנוצות מגנות ושומרות על חום הגוף, ונוצות הכנפיים מאפשרות תעופה.'],
+ ['birds','במה נושמים העופות?',['בריאות בלבד','בריאות ובעור','בזימים','בנוצות'],0,'כל העופות נושמים בעזרת ריאות בלבד.'],
+ ['birds','מהם איברי התנועה של העופות?',['זוג כנפיים וזוג רגליים','שש רגליים','סנפירים','ארבע רגליים בלבד'],0,'לעופות זוג כנפיים וזוג רגליים.'],
+ ['birds','לאיזה עוף יש מקור ארוך שמאפשר לחטט במים ולצוד דגים וצפרדעים?',['אנפה','דרור','תנשמת','תרנגולת'],0,'לאנפה מקור ארוך – מתאים לחיפוש דגים וצפרדעים במים.'],
+ ['birds','לדרור יש מקור קצר ועבה. למה זה מתאים?',['לאכילת זרעים קשים','לקריעת בשר','לחיטוט במים','לשתיית צוף'],0,'מקור קצר ועבה מתאים לפיצוח זרעים קשים.'],
+ ['birds','לתנשמת מקור בצורת וו. למה הוא משמש?',['לקרוע חתיכות בשר מהטרף','לאכול זרעים','לחפש דגים במים','לבנות קן'],0,'התנשמת היא עוף דורס – המקור המכופף קורע בשר.'],
+ ['birds','מה מאפשר לברכייה לשחות?',['קרומי שחייה בין האצבעות','טפרים חדים','מקור ארוך','נוצות זנב'],0,'לברכייה (סוג של ברווז) יש קרומי שחייה בין האצבעות.'],
+ ['birds','כיצד מתרבים העופות?',['מטילים ביצים ודוגרים עליהן','ממליטים גורים','מטילים ביצים במים ומשאירים אותן','בגלגול מלא'],0,'כל העופות מטילים ביצים ודוגרים עליהן; בוקעים גוזלים.'],
+ ['birds','למה משמש בעיקר המקור של העופות?',['להשגת מזון','לנשימה','לשמירה על חום הגוף','לתעופה'],0,'המקור משמש בעיקר להשגת מזון, וצורתו מותאמת לסוג המזון.'],
+ // mammals
+ ['mamm','מהו הסימן החשוב ביותר של היונקים?',['הנקבות ממליטות ומיניקות את הגורים בחלב','יש להם ארבע רגליים','הם חיים ביבשה','יש להם זנב'],0,'זה הסימן החשוב ביותר – ומכאן השם "יונקים".'],
+ ['mamm','מהי הקבוצה הגדולה ביותר של היונקים?',['המכרסמים','העטלפים','היונקים הימיים','הקופים'],0,'המכרסמים – כמו עכברים וחולדות – הם הקבוצה הגדולה ביותר.'],
+ ['mamm','העטלף הוא...',['יונק','עוף','חרק','זוחל'],0,'העטלף הוא יונק בעל כושר תעופה מעולה.'],
+ ['mamm','הלוויתן והדולפין הם...',['יונקים ימיים','דגים','זוחלי ים','רכיכות'],0,'הם יונקים ימיים – צורת גופם רק דומה לדגים.'],
+ ['mamm','מהן "אפרכסות"?',['אוזניים בולטות','קשקשים','סנפירים','מחושים'],0,'לרוב היונקים יש אוזניים בולטות – אפרכסות אוזן.'],
+ ['mamm','לדוב הלבן יש פרווה עבה. למה?',['כי הוא חי בסביבה קרה והפרווה שומרת על חום הגוף','כדי להתנשל','כדי לשחות מהר','כדי להסתתר בחול'],0,'בסביבה קרה יש ליונקים פרווה עבה ששומרת על חום הגוף.'],
+ ['mamm','מהי צורת התנועה הנפוצה ביותר אצל היונקים?',['הליכה על ארבע רגליים','תעופה','שחייה','זחילה'],0,'רוב היונקים הולכים על ארבע רגליים.'],
+ ['mamm','איזה יונק הוא אוכל כל?',['חזיר','ארנבת','פיל','שועל'],0,'העכבר והחזיר אוכלי כל. הארנבת והפיל צמחוניים, השועל טורף.'],
+ ['mamm','איזה יונק ניזון מצמחים?',['ארנבת','שועל','נמייה','חזיר'],0,'הארנבת והפיל ניזונים מצמחים.'],
+ ['mamm','איזה יונק ניזון מבשר?',['שועל','פיל','ארנבת','עז'],0,'השועל והנמייה ניזונים מבשר.'],
+ // insects
+ ['ins','לכמה חלקים מחולק גוף החרק?',['שלושה: ראש, חזה ובטן','שניים: ראש ובטן','ארבעה','חמישה'],0,'ראש, חזה ובטן.'],
+ ['ins','כמה רגליים יש לחרק?',['שש','ארבע','שמונה','שתיים'],0,'לכל החרקים שש רגליים.'],
+ ['ins','מה נמצא בראש החרק?',['זוג עיניים וזוג מחושים','רק עין אחת','שש עיניים','סנפירים'],0,'בראש יש זוג עיניים וזוג מחושים.'],
+ ['ins','מה הסדר הנכון בגלגול מלא?',['ביצה ⬅ זחל ⬅ גולם ⬅ בוגר','ביצה ⬅ גולם ⬅ זחל ⬅ בוגר','זחל ⬅ ביצה ⬅ בוגר ⬅ גולם','ביצה ⬅ ראשן ⬅ בוגר'],0,'ביצים ⬅ זחלים ⬅ גולם ⬅ חרק בוגר.'],
+ ['ins','מה בוקע מהגולם?',['חרק בוגר שאינו גדל עוד','זחל קטן','ביצה','ראשן'],0,'מהגולם בוקע חרק בוגר – והוא כבר לא גדל.'],
+ ['ins','מה מייצרים מהזחלים של טוואי המשי?',['סיב משי להכנת בגדים','דבש','שעווה','צמר'],0,'הזחלים של טוואי המשי מייצרים סיב משי טבעי.'],
+ ['ins','ממה מייצרות הדבורים דבש?',['מאבקת הפרחים ומהצוף','ממים ומחול','מעלים','מזרעים'],0,'הדבורים אוספות אבקה וצוף מהפרחים ומייצרות דבש בכוורת.'],
+ ['ins','איך חרקי בר מועילים לאדם?',['מאביקים פרחים ועוזרים ליצירת פירות','מייצרים חלב','שומרים על הבית','מגנים מפני קור'],0,'הם מאביקים פרחים וגם אוכלים חרקים מזיקים.'],
+ ['ins','מהו "גלגול"?',['תופעה שבה בעלי חיים נולדים שונים מאוד מהוריהם ועוברים שינויים רבים','החלפת עור ישן בחדש','שינה בחורף','נדידה למקום חם'],0,'זו ההגדרה מהמילון. (החלפת עור = התנשלות!)'],
+ // mollusks
+ ['moll','למה קוראים לרכיכות בשם הזה?',['כי גופן רך וחסר שלד פנימי','כי הן זזות לאט','כי הן חיות בים','כי יש להן קונכייה'],0,'גוף רך וללא שלד פנימי – רכיכות.'],
+ ['moll','היכן חיות רוב הרכיכות?',['במי הים','במדבר','על עצים','במים מתוקים בלבד'],0,'רובן בים, ורק מעטות במים מתוקים וביבשה.'],
+ ['moll','מי מהבאים אינו שייך לרכיכות?',['צפרדע','חלזון','צדפה','דיונון'],0,'צפרדע היא דו־חי. חלזון, צדפה ודיונון הם רכיכות.'],
+ ['moll','מה מגן על גוף הצדפה?',['שתי קשוות','נוצות','קשקשים','פרווה'],0,'לצדפות שתי קשוות המגנות על גופן הרך.'],
+ ['moll','מה נכון לגבי הדיונונים?',['אין להם כיסוי גוף, הם זריזים ובעלי זרועות ציד חזקות','יש להם שתי קשוות','הם חיים במדבר','הם איטיים מאוד'],0,'לדיונונים אין כיסוי גוף והם ציידים זריזים.'],
+ ['moll','מהי הקבוצה המוכרת ביותר מבין החלזונות?',['השבלולים','הצדפות','הדיונונים','הטריטונים'],0,'השבלולים הם הקבוצה המוכרת ביותר מבין החלזונות.']
+];
+
+/* ---------- sort game animals ---------- */
+const GROUPS = {fish:'🐟 דגים',amph:'🐸 דו־חיים',rept:'🦎 זוחלים',birds:'🐦 עופות',mamm:'🐭 יונקים',ins:'🐝 חרקים',moll:'🐌 רכיכות'};
+const ANIMALS = [
+ ['כריש','🦈','fish',''],['צלופח','〰️','fish','הצלופח נראה כמו נחש – אבל הוא דג עם זימים!'],
+ ['טריטון','🦎','amph','הטריטון דומה ללטאה – אבל עורו לח והוא דו־חי.'],['אילנית','🐸','amph',''],['קרפדה ירוקה','🐸','amph',''],['סלמנדרה','🦎','amph','הסלמנדרה דומה ללטאה – אבל היא דו־חי עם עור לח.'],
+ ['זיקית','🦎','rept',''],['צב יבשה','🐢','rept',''],['נחש צפע','🐍','rept',''],['חרדון','🦎','rept',''],
+ ['פשוש','🐦','birds',''],['עורב','🐦‍⬛','birds',''],['תרנגולת','🐔','birds',''],['אנפה','🪶','birds',''],['תנשמת','🦉','birds',''],['ירגזי','🐦','birds',''],['ברכייה','🦆','birds',''],
+ ['עטלף','🦇','mamm','העטלף עף – אבל הוא יונק! מיניק את גוריו.'],['לוויתן','🐋','mamm','הלוויתן חי בים – אבל הוא יונק ימי!'],['דולפין','🐬','mamm','הדולפין חי בים – אבל הוא יונק ימי!'],['כלב','🐕','mamm',''],['עכבר','🐭','mamm',''],['עז','🐐','mamm',''],['אדם','🧑','mamm','כן כן – גם אנחנו יונקים!'],
+ ['טוואי המשי','🐛','ins',''],['דבורת הדבש','🐝','ins',''],['פרפר','🦋','ins',''],['נמלה','🐜','ins',''],
+ ['חלזון','🐌','moll','החלזון זוחל על הקרקע – אבל הוא רכיכה, לא זוחל!'],['צדפה','🐚','moll',''],['דיונון','🦑','moll','']
+];
+
+/* ================== STATE / UTIL ================== */
+const $ = id => document.getElementById(id);
+const LS = {get(k,d){try{return JSON.parse(localStorage.getItem('animals_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('animals_'+k,JSON.stringify(v))}catch(e){}}};
+let stars = LS.get('stars',0), readSet = new Set(LS.get('read',[])), soundOn = LS.get('sound',true);
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function addStars(n){stars+=n;LS.set('stars',stars);const b=$('starsBox');b.textContent='⭐ '+stars;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+let actx;
+function beep(ok){
+  if(!soundOn)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const notes=ok?[660,880]:[300,220];
+    notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,actx.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.18,actx.currentTime+i*.12+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+i*.12+.18);o.connect(g).connect(actx.destination);o.start(actx.currentTime+i*.12);o.stop(actx.currentTime+i*.12+.2)});
+  }catch(e){}
+}
+function confetti(n=30){
+  const em=['🎉','⭐','🐸','🦋','🐟','🐢','🦉','🐝','🐬','✨'];
+  for(let i=0;i<n;i++){const s=document.createElement('div');s.className='conf';s.textContent=em[i%em.length];
+    s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.6)+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}
+}
+
+function show(scr){
+  ['Home','Study','Sort','Quiz','Result'].forEach(s=>$('scr'+s).classList.toggle('hidden',s!==scr));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(scr==='Home')renderHome();
+}
+function playerName(){return ($('nameInp').value||'').trim()}
+
+/* ================== HOME ================== */
+function renderHome(){
+  const p=Math.round(readSet.size/TOPICS.length*100);
+  $('homeProg').style.width=p+'%';
+  $('homeProgTxt').textContent=`קראת ${readSet.size} מתוך ${TOPICS.length} נושאים`+(readSet.size===TOPICS.length?' – כל הכבוד! 🏆':'');
+  const best=LS.get('best',null); if(best!==null)$('homeProgTxt').textContent+=` · הציון הכי גבוה: ${best}`;
+}
+$('nameInp').value=LS.get('name','');
+$('nameInp').addEventListener('input',()=>LS.set('name',$('nameInp').value));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+  const g=b.dataset.go; if(g==='study')openTopic(curTopic); if(g==='sort')startSort(); if(g==='quiz')startQuiz();
+});
+$('homeBtn').onclick=()=>show('Home');
+$('starsBox').textContent='⭐ '+stars;
+$('soundBtn').textContent=soundOn?'🔊':'🔇';
+$('soundBtn').onclick=()=>{soundOn=!soundOn;LS.set('sound',soundOn);$('soundBtn').textContent=soundOn?'🔊':'🔇'};
+
+/* ================== STUDY ================== */
+let curTopic=0;
+function renderTabs(){
+  $('tabs').innerHTML=TOPICS.map((t,i)=>`<button class="tab ${i===curTopic?'active':''}" data-i="${i}">${t.emo} ${t.name}${readSet.has(t.id)?'<span class="done">✓</span>':''}</button>`).join('');
+  $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>openTopic(+b.dataset.i));
+  const a=$('tabs').querySelector('.active'); if(a)a.scrollIntoView({inline:'center',block:'nearest'});
+}
+function openTopic(i){
+  curTopic=i; const t=TOPICS[i]; show('Study'); renderTabs();
+  $('topicCard').innerHTML=`
+   <div class="topic-head"><div class="emo">${t.emo}</div><div><h2>${t.name}</h2><div class="sub">${t.sub}</div></div></div>
+   ${t.html}
+   <div class="check"><h3>🤔 בדקי את עצמך <span class="tiny">(חשבי על התשובה ואז לחצי)</span></h3>
+     ${t.checks.map(c=>`<button class="flip"><div>❓ ${c[0]}</div><div class="hint">👆 לחצי לגלות</div><div class="ans">✅ ${c[1]}</div></button>`).join('')}
+   </div>
+   <div class="navrow">
+     ${i>0?`<button class="btn gray" id="prevT">➡️ הקודם</button>`:''}
+     ${i<TOPICS.length-1?`<button class="btn" id="nextT">הבא ⬅️</button>`:`<button class="btn purple" id="toQuiz">📝 למבחן!</button>`}
+   </div>`;
+  let opened=0;
+  $('topicCard').querySelectorAll('.flip').forEach(f=>f.onclick=()=>{ if(!f.classList.contains('open')){f.classList.add('open');opened++;beep(true);addStars(1);
+      if(opened===t.checks.length)markRead(t)} });
+  if($('prevT'))$('prevT').onclick=()=>openTopic(i-1);
+  if($('nextT'))$('nextT').onclick=()=>{markRead(t);openTopic(i+1)};
+  if($('toQuiz'))$('toQuiz').onclick=()=>{markRead(t);startQuiz()};
+}
+function markRead(t){ if(!readSet.has(t.id)){readSet.add(t.id);LS.set('read',[...readSet]);renderTabs();
+  if(readSet.size===TOPICS.length){confetti(40);toast('🏆 קראת את כל הנושאים! עכשיו למשחק או למבחן');} } }
+
+/* ================== SORT GAME ================== */
+let sortList=[],sortI=0,sortRight=0,sortLocked=false;
+const SORT_N=12;
+function startSort(){sortList=shuffle(ANIMALS).slice(0,SORT_N);sortI=0;sortRight=0;show('Sort');renderSort()}
+function renderSort(){
+  sortLocked=false; const [nm,em,g]=sortList[sortI];
+  $('sortCount').textContent=`חיה ${sortI+1} מתוך ${SORT_N}`;
+  $('sortScore').textContent=`✅ ${sortRight}`;
+  $('sortProg').style.width=(sortI/SORT_N*100)+'%';
+  $('sortEmoji').textContent=em; $('sortName').textContent=nm;
+  $('sortFb').className='feedback'; $('sortNext').classList.add('hidden');
+  $('sortChoices').innerHTML=Object.entries(GROUPS).map(([k,v])=>`<button class="choice" data-g="${k}">${v}</button>`).join('');
+  $('sortChoices').querySelectorAll('.choice').forEach(b=>b.onclick=()=>pickSort(b));
+}
+function pickSort(b){
+  if(sortLocked)return; sortLocked=true;
+  const [nm,,g,tip]=sortList[sortI]; const ok=b.dataset.g===g;
+  $('sortChoices').querySelectorAll('.choice').forEach(c=>{if(c.dataset.g===g)c.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  beep(ok);
+  if(ok){sortRight++;addStars(1)}
+  const fb=$('sortFb'); fb.className='feedback '+(ok?'ok':'no');
+  fb.innerHTML=(ok?'🎉 נכון! ':'😅 לא בדיוק. ')+`${esc(nm)} שייך/ת ל${GROUPS[g].split(' ').slice(1).join(' ')}. `+(tip?esc(tip):'');
+  $('sortScore').textContent=`✅ ${sortRight}`;
+  const nx=$('sortNext'); nx.classList.remove('hidden'); nx.textContent=sortI<SORT_N-1?'הבא ⬅️':'🏁 סיום';
+}
+$('sortNext').onclick=()=>{
+  if(sortI<SORT_N-1){sortI++;renderSort();return}
+  $('sortProg').style.width='100%';
+  if(sortRight>=10)confetti();
+  $('sortFb').className='feedback ok';
+  $('sortFb').innerHTML=`<b>סיימת! ${sortRight} מתוך ${SORT_N} נכונות</b> ${sortRight>=10?'🏆 מעולה!':sortRight>=7?'👍 יפה מאוד!':'💪 בואי ננסה שוב!'}<div class="navrow"><button class="btn gold" id="sortAgain">🔁 שוב</button><button class="btn purple" id="sortQuiz">📝 למבחן</button></div>`;
+  $('sortChoices').innerHTML=''; $('sortNext').classList.add('hidden');
+  $('sortAgain').onclick=startSort; $('sortQuiz').onclick=startQuiz;
+};
+
+/* ================== QUIZ ================== */
+const QUIZ_N=20;
+let quiz=[],qi=0,qRight=0,qLocked=false,answers=[];
+function buildQuiz(){
+  // balanced: round-robin over topics
+  const by={}; shuffle(Q).forEach(q=>{(by[q[0]]=by[q[0]]||[]).push(q)});
+  const keys=shuffle(Object.keys(by)); const out=[];
+  while(out.length<QUIZ_N){let added=false;for(const k of keys){if(by[k].length&&out.length<QUIZ_N){out.push(by[k].pop());added=true}}if(!added)break}
+  return shuffle(out).map(([t,q,opts,a,ex])=>{
+    const isTF=opts.length===2 && opts.includes('נכון');
+    const order=isTF?(opts[0]==='נכון'?[0,1]:[1,0]):shuffle(opts.map((_,i)=>i));
+    return {t,q,ex,opts:order.map(i=>opts[i]),a:order.indexOf(a)};
+  });
+}
+function startQuiz(){quiz=buildQuiz();qi=0;qRight=0;answers=[];show('Quiz');renderQ()}
+function topicName(id){const t=TOPICS.find(x=>x.id===id);return t?t.emo+' '+t.name:''}
+function renderQ(){
+  qLocked=false; const q=quiz[qi];
+  $('qCount').textContent=`שאלה ${qi+1} מתוך ${quiz.length}`;
+  $('qScore').textContent=`✅ ${qRight}`;
+  $('qProg').style.width=(qi/quiz.length*100)+'%';
+  $('qTopic').textContent=topicName(q.t);
+  $('qText').textContent=q.q;
+  $('qFb').className='feedback'; $('qNext').classList.add('hidden');
+  $('qOpts').innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${esc(o)}</button>`).join('');
+  $('qOpts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickQ(+b.dataset.i,b));
+}
+const PRAISE=['🎉 נכון!','🌟 מצוין!','👏 כל הכבוד!','💯 בדיוק!','🦉 חכמה!','🚀 מעולה!'];
+function pickQ(i,b){
+  if(qLocked)return; qLocked=true; const q=quiz[qi]; const ok=i===q.a;
+  $('qOpts').querySelectorAll('.opt').forEach((o,j)=>{o.disabled=true;if(j===q.a)o.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  beep(ok); if(ok){qRight++;addStars(2)}
+  answers.push({q,chosen:i,ok});
+  const fb=$('qFb'); fb.className='feedback '+(ok?'ok':'no');
+  fb.innerHTML=(ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]+' ':'😅 לא נורא! התשובה הנכונה: <b>'+esc(q.opts[q.a])+'</b><br>')+'💡 '+esc(q.ex);
+  $('qScore').textContent=`✅ ${qRight}`;
+  const nx=$('qNext'); nx.classList.remove('hidden'); nx.textContent=qi<quiz.length-1?'השאלה הבאה ⬅️':'🏁 לציון שלי';
+  nx.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('qNext').onclick=()=>{ if(qi<quiz.length-1){qi++;renderQ()} else finishQuiz() };
+
+let lastResult=null;
+function finishQuiz(){
+  const score=Math.round(qRight/quiz.length*100);
+  const wrong=answers.filter(a=>!a.ok);
+  const weak={}; wrong.forEach(a=>weak[a.q.t]=(weak[a.q.t]||0)+1);
+  const weakTopics=Object.keys(weak).sort((a,b)=>weak[b]-weak[a]).map(id=>TOPICS.find(t=>t.id===id).name);
+  lastResult={score,right:qRight,total:quiz.length,weakTopics,wrong};
+  const best=LS.get('best',null); if(best===null||score>best)LS.set('best',score);
+  const hist=LS.get('history',[]); hist.push({score,date:new Date().toISOString()}); LS.set('history',hist.slice(-20));
+
+  show('Result');
+  const color=score>=85?'#00b894':score>=70?'#0984e3':score>=55?'#e1a420':'#d63031';
+  $('ring').style.setProperty('--c',color);
+  let n=0; const target=score; const ring=$('ring');
+  const timer=setInterval(()=>{n=Math.min(target,n+2);$('resNum').textContent=n;ring.style.setProperty('--p',n);if(n>=target)clearInterval(timer)},18);
+  const nm=playerName();
+  const msg=score===100?'🏆 מושלם! את אלופת עולם החי!':score>=90?'🌟 מצוין! את ממש מוכנה למבחן!':score>=80?'👏 יפה מאוד! עוד קצת ואת שם':score>=65?'👍 טוב! כדאי לחזור על כמה נושאים':'💪 לא נורא! בואי נחזור על החומר וננסה שוב';
+  $('resMsg').textContent=(nm?nm+', ':'')+msg;
+  $('resDetail').textContent=`${qRight} תשובות נכונות מתוך ${quiz.length}`+(weakTopics.length?` · כדאי לחזור על: ${weakTopics.join(', ')}`:'');
+  if(score>=80)confetti(score===100?60:35);
+  const rc=$('reviewCard');
+  if(wrong.length){rc.classList.remove('hidden');
+    $('reviewList').innerHTML=wrong.map(a=>`<div class="item"><div><b>${esc(a.q.q)}</b></div><div class="yours">❌ ענית: ${esc(a.q.opts[a.chosen])}</div><div class="corr">✅ נכון: ${esc(a.q.opts[a.q.a])}</div><div class="tiny">💡 ${esc(a.q.ex)}</div></div>`).join('');
+  } else rc.classList.add('hidden');
+}
+
+function shareText(){
+  const r=lastResult; const nm=playerName()||'הבת שלך';
+  const d=new Date().toLocaleDateString('he-IL');
+  let t=`🐾 מסע בעולם החי – תוצאות המבחן\n👧 ${nm}\n📅 ${d}\n⭐ ציון: ${r.score}/100\n✅ ${r.right} נכונות מתוך ${r.total}\n`;
+  if(r.weakTopics.length)t+=`📚 כדאי לחזור על: ${r.weakTopics.join(', ')}\n`;
+  if(r.wrong.length){t+=`\n❌ טעויות:\n`+r.wrong.map(a=>`• ${a.q.q}\n   ✅ ${a.q.opts[a.q.a]}`).join('\n')+'\n'}
+  else t+='\n🏆 בלי אף טעות!\n';
+  return t;
+}
+$('shareBtn').onclick=async()=>{
+  const text=shareText();
+  if(navigator.share){try{await navigator.share({title:'תוצאות המבחן – מסע בעולם החי',text});return}catch(e){if(e&&e.name==='AbortError')return}}
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  try{await navigator.clipboard.writeText(text);toast('📋 התוצאה הועתקה – אפשר גם להדביק')}catch(e){}
+};
+$('againBtn').onclick=startQuiz;
+$('toStudyBtn').onclick=()=>{
+  if(lastResult&&lastResult.weakTopics.length){const id=TOPICS.findIndex(t=>t.name===lastResult.weakTopics[0]);openTopic(id>=0?id:0)} else openTopic(0);
+};
+
+renderHome();
+</script>
+</body>
+</html>
