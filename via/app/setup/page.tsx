@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { setupFirstAdmin } from '@/app/actions';
+import { Logo } from '@/components/logo';
 import { Form } from '@/components/ui';
 import { hasDb, one } from '@/lib/db';
 export const metadata: Metadata = { title: 'התקנה' };
@@ -16,6 +17,7 @@ export default async function Setup() {
   }
   return (
     <main className="auth"><div>
+      <div className="band"><Logo /></div>
       <div><h1>הקמת המערכת</h1><p className="muted">{problem ? 'נשאר צעד אחד לפני שאפשר להתחיל.' : 'יוצרים את המנהל הראשון. את שאר המשתמשים מוסיפים אחר כך במסך ההגדרות.'}</p></div>
       <div className="panel">{problem ? <p>{problem}</p> : (
         <Form action={setupFirstAdmin} submit="יצירת המנהל וכניסה">

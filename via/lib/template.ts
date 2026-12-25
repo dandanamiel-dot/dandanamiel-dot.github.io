@@ -97,7 +97,7 @@ export const STARTERS: { title: string; hint: string; t: TemplateInput }[] = [
     variables: [{ key: 'שם', sample: 'דנה' }, { key: 'פרטי המבצע', sample: '15% הנחה על כל כלי ההגשה' }, { key: 'תאריך סיום', sample: '31.1' }], buttons: [OPT_OUT_BUTTON] } },
   { title: 'קטלוג חדש', hint: 'שיווקי', t: { name: 'קטלוג חדש', category: 'MARKETING', footer: '',
     body: 'שלום {{שם}},\nהקטלוג החדש של Via כבר באוויר: {{שם הקטלוג}}.\nמוזמנים לעיין ולבחור את הפריטים לעונה הקרובה.',
-    variables: [{ key: 'שם', sample: 'דנה' }, { key: 'שם הקטלוג', sample: 'קולקציית חורף 2027' }], buttons: [{ type: 'URL', title: 'לצפייה באתר', url: 'https://www.viahome.co.il/' }, OPT_OUT_BUTTON] } },
+    variables: [{ key: 'שם', sample: 'דנה' }, { key: 'שם הקטלוג', sample: 'קולקציית חורף 2026' }], buttons: [{ type: 'URL', title: 'לצפייה באתר', url: 'https://www.viahome.co.il/' }, OPT_OUT_BUTTON] } },
   { title: 'שעות פעילות בחג', hint: 'שיווקי', t: { name: 'שעות פעילות בחג', category: 'MARKETING', footer: '',
     body: 'שלום {{שם}},\nלקראת {{שם החג}} נעבוד בשעות הבאות: {{שעות}}.\nכדי לקבל הזמנות לפני החג, מומלץ להזמין עד {{מועד אחרון}}.\nתודה, צוות Via',
     variables: [{ key: 'שם', sample: 'דנה' }, { key: 'שם החג', sample: 'פסח' }, { key: 'שעות', sample: 'ראשון עד רביעי, 9:00 עד 14:00' }, { key: 'מועד אחרון', sample: 'יום שני בצהריים' }], buttons: [OPT_OUT_BUTTON] } },

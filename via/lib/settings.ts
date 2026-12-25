@@ -1,12 +1,12 @@
 import { q } from './db';
 
 export type Settings = {
-  businessName: string; dailyLimit: number; costMarketing: number; costUtility: number; optOutReply: string; joinReply: string;
+  dailyLimit: number; costMarketing: number; costUtility: number; optOutReply: string; joinReply: string;
   sender: null | { sid: string; status: string; name: string; quality: string; limit: string; webhookOk: boolean; checkedAt: string };
 };
 /** המחירים הם הערכה לישראל (Meta + 0.005$ של Twilio), וניתנים לעדכון במסך ההגדרות. */
 export const DEFAULTS: Settings = {
-  businessName: 'Via', dailyLimit: 250, costMarketing: 0.0403, costUtility: 0.0103,
+  dailyLimit: 250, costMarketing: 0.0403, costUtility: 0.0103,
   optOutReply: 'הוסרתם מרשימת התפוצה של Via ולא תקבלו מאיתנו הודעות נוספות. כדי להצטרף שוב, השיבו "הצטרפות".',
   joinReply: 'תודה שהצטרפתם לעדכונים של Via! נעדכן אתכם על מלאי, מבצעים וחדשות. להסרה בכל שלב השיבו "הסר".',
   sender: null,

@@ -32,7 +32,6 @@ export default async function SettingsPage() {
       <section className="panel stack"><h2>עמוד הצטרפות ללקוחות</h2><p>עמוד עם ברקוד וכפתור. הלקוח שולח הודעה מהטלפון שלו ונרשם כמאשר דיוור. מתאים לחתימת מייל, לחשבוניות ולאולם התצוגה.</p><CopyShare url={`${appUrl()}/join`} title="הצטרפות לעדכוני Via בוואטסאפ" /></section>
       {admin && <section className="panel stack"><h2>כללי</h2>
         <Form action={updateSettings} submit="שמירה" done="ההגדרות נשמרו">
-          <label className="f">שם העסק<input name="businessName" defaultValue={s.businessName} /></label>
           <label className="f">מכסת לקוחות ל-24 שעות<input name="dailyLimit" type="number" min={1} defaultValue={s.dailyLimit} dir="ltr" /><small>מתעדכנת לבד בבדיקת מצב המספר. ברירת המחדל לחשבון חדש שלא אומת: 250</small></label>
           <div className="grid2"><label className="f">עלות להודעה שיווקית ($)<input name="costMarketing" type="number" step="0.0001" min={0} defaultValue={s.costMarketing} dir="ltr" /></label><label className="f">עלות להודעת שירות ($)<input name="costUtility" type="number" step="0.0001" min={0} defaultValue={s.costUtility} dir="ltr" /></label></div>
           <p className="small muted">משמש להערכה בלבד. החיוב בפועל מופיע ב-Twilio.</p>

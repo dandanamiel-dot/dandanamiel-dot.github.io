@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { login } from '@/app/actions';
+import { Logo } from '@/components/logo';
 import { Form } from '@/components/ui';
 import { currentUser } from '@/lib/auth';
 import { hasDb, one } from '@/lib/db';
@@ -11,8 +12,7 @@ export default async function Login() {
   if (await currentUser()) redirect('/');
   return (
     <main className="auth"><div>
-      <div><p className="brand" style={{ padding: 0 }}><b>Via</b><span>תפוצות וואטסאפ</span></p></div>
-      <div className="panel"><h1 style={{ fontSize: 21, marginBottom: 16 }}>כניסה למערכת</h1>
+      <div className="panel"><div className="band"><Logo /></div><h1 style={{ fontSize: 22, margin: '18px 0 14px' }}>ניהול תפוצות וואטסאפ</h1>
         <Form action={login} submit="כניסה">
           <label className="f">אימייל<input name="email" type="email" autoComplete="username" required dir="ltr" /></label>
           <label className="f">סיסמה<input name="password" type="password" autoComplete="current-password" required dir="ltr" /></label>

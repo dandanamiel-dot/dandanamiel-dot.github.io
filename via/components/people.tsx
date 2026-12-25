@@ -32,7 +32,7 @@ export function People({ people, groups = [], mode, groupId, status = '', canEdi
     <div className="panel flush">
       <div className="filters">
         <input type="search" placeholder="חיפוש לפי שם, עסק או טלפון" aria-label="חיפוש" value={text} onChange={(e) => setText(e.target.value)} />
-        <select aria-label="מצב" value={st} onChange={(e) => setSt(e.target.value)}><option value="">כל המצבים</option>{Object.entries(CONTACT_STATUS).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</select>
+        <select aria-label="מצב" value={st} onChange={(e) => setSt(e.target.value)}><option value="">כל מצב</option>{Object.entries(CONTACT_STATUS).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</select>
         {tags.length > 0 && <select aria-label="תגית" value={tag} onChange={(e) => setTag(e.target.value)}><option value="">כל התגיות</option>{tags.map((t) => <option key={t}>{t}</option>)}</select>}
         {cities.length > 0 && <select aria-label="עיר" value={city} onChange={(e) => setCity(e.target.value)}><option value="">כל הערים</option>{cities.map((t) => <option key={t}>{t}</option>)}</select>}
       </div>

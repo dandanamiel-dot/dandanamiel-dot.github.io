@@ -377,7 +377,7 @@ export async function updateSettings(_: unknown, f: FormData) {
     const me = await requireAdmin();
     const n = (k: string, min: number, max: number) => { const v = Number(f.get(k)); need(Number.isFinite(v) && v >= min && v <= max, 'יש ערך מספרי לא תקין'); return v; };
     const patch: Partial<Settings> = {
-      businessName: str(f.get('businessName'), 60) || 'Via', dailyLimit: Math.round(n('dailyLimit', 1, 1e6)), costMarketing: n('costMarketing', 0, 5), costUtility: n('costUtility', 0, 5),
+      dailyLimit: Math.round(n('dailyLimit', 1, 1e6)), costMarketing: n('costMarketing', 0, 5), costUtility: n('costUtility', 0, 5),
       optOutReply: str(f.get('optOutReply'), 600), joinReply: str(f.get('joinReply'), 600),
     };
     need(patch.optOutReply && patch.joinReply, 'התשובות האוטומטיות לא יכולות להיות ריקות');

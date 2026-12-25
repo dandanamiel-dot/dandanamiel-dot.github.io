@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { logout } from '@/app/actions';
 import { Icon } from './icons';
+import { Logo } from './logo';
 
 const ITEMS: [string, string, string][] = [
   ['/', 'ראשי', 'home'], ['/campaigns', 'תפוצות', 'send'], ['/groups', 'קבוצות', 'group'], ['/contacts', 'לקוחות', 'people'],
@@ -15,7 +16,7 @@ export function Side({ unread, user }: { unread: number; user: string }) {
   const on = useActive();
   return (
     <nav className="side" aria-label="ניווט ראשי">
-      <Link href="/" className="brand"><b>Via</b><span>תפוצות וואטסאפ</span></Link>
+      <Link href="/" className="brand"><Logo /></Link>
       {ITEMS.map(([h, l, i]) => <Link key={h} href={h} className="nav" aria-current={on(h)}><Icon n={i} />{l}{h === '/inbox' && unread > 0 && <span className="count">{unread}</span>}</Link>)}
       <div className="foot"><div>{user}</div><button className="link" onClick={() => logout()}>יציאה</button></div>
     </nav>

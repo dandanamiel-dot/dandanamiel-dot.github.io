@@ -1,18 +1,21 @@
-/* כל צבעי המותג והגופן במקום אחד. שינוי כאן מחליף את המראה של כל האפליקציה. */
+/* צבעי המותג והגופן של viahome.co.il במקום אחד. שינוי כאן מחליף את המראה של כל האפליקציה. */
 :root {
-  --font: 'Assistant Variable', 'Heebo Variable', system-ui, sans-serif;
-  --bg: #f5f6f6;
+  --font: 'Heebo Variable', system-ui, sans-serif;
+  --bg: #f1efee;          /* רקע האתר */
   --surface: #ffffff;
-  --ink: #1b2326;
-  --ink-2: #566268;
-  --line: #dde2e3;
-  --brand: #1f4e63;
+  --ink: #1a1715;
+  --ink-2: #635a52;
+  --line: #ddd7d1;
+  --taupe: #a69483;       /* הפס העליון והתחתון באתר */
+  --taupe-ink: #14110f;
+  --brand: #1f1b18;       /* הכפתור השחור באתר */
   --brand-ink: #ffffff;
-  --brand-soft: #e6eef1;
-  --series-1: #7fa3b5;
-  --series-2: #1f4e63;
+  --brand-soft: #efe9e2;
+  --link: #6a513a;
+  --series-1: #b9a184;
+  --series-2: #5b4732;
   --good: #1d7a45; --good-soft: #e4f3ea;
-  --wait: #8a5a00; --wait-soft: #fbf0d9;
+  --wait: #855600; --wait-soft: #fbf0d9;
   --bad: #b3352b; --bad-soft: #fbe8e6;
-  --radius: 8px;
+  --radius: 2px;
 }
