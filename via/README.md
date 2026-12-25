@@ -16,8 +16,10 @@
 
 ## חיבור המספר
 
-1. לקנות מספר ב-Twilio (או להביא מספר קיים שאינו רשום בוואטסאפ).
-2. ב-Twilio Console: Messaging, Senders, WhatsApp senders, ואז Create new sender. את השלב הזה חייב לעשות מי שמנהל את חשבון הפייסבוק העסקי של Via.
+1. לקנות מספר ישראלי ב-Twilio Console: Phone Numbers, ואז Buy a number, ואז Israel. Twilio תבקש קודם פרטים ומסמכים של העסק.
+   - אם המספר תומך ב-SMS, קוד האימות של מטא מופיע ישר ב-Console.
+   - אם הוא קולי בלבד: בהגדרות המספר, תחת Voice Configuration, בוחרים ב-"A call comes in" את Webhook ומזינים `https://twimlets.com/voicemail?Email=` עם כתובת המייל שלכם. בהרשמה בוחרים Phone call, והקוד מגיע למייל תוך עד 10 דקות.
+2. ב-Twilio Console: Messaging, Senders, WhatsApp senders, ואז Create new sender. את השלב הזה חייב לעשות מי שמנהל את חשבון הפייסבוק העסקי של Via. לא לבחור "Use a display name only", כי Twilio לא תומכת במספרים האלה.
 3. להוסיף ב-Vercel את `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_NUMBER`, ולהריץ Redeploy.
 4. באפליקציה: הגדרות, ואז "חיבור המספר לאפליקציה". זה מגדיר את כתובות ה-webhook ב-Twilio.
 
