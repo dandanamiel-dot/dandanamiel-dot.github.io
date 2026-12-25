@@ -1,0 +1,48 @@
+# Via, תפוצות וואטסאפ
+
+אפליקציה לניהול לקוחות, קבוצות ותפוצות וואטסאפ דרך Twilio. בנויה ב-Next.js עם Postgres, ומיועדת ל-Vercel.
+
+כל עוד פרטי Twilio חסרים, האפליקציה פועלת במצב הדגמה: הכול עובד, שום הודעה לא יוצאת.
+
+## התקנה ב-Vercel
+
+1. פרויקט חדש מהמאגר הזה, עם Root Directory `via`.
+2. בהגדרות הפרויקט להפעיל **Enable access to System Environment Variables**. בלי זה תהליך השליחה ברקע לא ירוץ.
+3. Storage, ואז Create Database, ואז Neon, ולחבר לפרויקט. נוצר `DATABASE_URL`. הטבלאות נוצרות לבד בכל build.
+4. להוסיף `SETUP_KEY` עם ערך אקראי ארוך, ולהריץ Redeploy.
+5. לפתוח `/setup`, להזין את הקוד וליצור את המנהל הראשון. אחרי זה העמוד ננעל.
+
+התוכנית החינמית של Vercel מיועדת לשימוש לא מסחרי. לעסק צריך Pro.
+
+## חיבור המספר
+
+1. לקנות מספר ב-Twilio (או להביא מספר קיים שאינו רשום בוואטסאפ).
+2. ב-Twilio Console: Messaging, Senders, WhatsApp senders, ואז Create new sender. את השלב הזה חייב לעשות מי שמנהל את חשבון הפייסבוק העסקי של Via.
+3. להוסיף ב-Vercel את `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_NUMBER`, ולהריץ Redeploy.
+4. באפליקציה: הגדרות, ואז "חיבור המספר לאפליקציה". זה מגדיר את כתובות ה-webhook ב-Twilio.
+
+כל משתני הסביבה מתוארים ב-`.env.example`.
+
+## פיתוח
+
+```bash
+npm install
+```
+
+```bash
+DATABASE_URL=postgres://user:pass@localhost/via npm run migrate
+```
+
+```bash
+DATABASE_URL=postgres://user:pass@localhost/via SETUP_KEY=dev APP_URL=http://localhost:3000 npm run dev
+```
+
+בדיקות: `npm test`, `npm run typecheck`.
+
+## איפה מה
+
+- `app/theme.css`: כל צבעי המותג והפונטים.
+- `lib/send.ts`, `workflows/campaign.ts`: מנוע השליחה. נמען נתפס לפני הקריאה ל-Twilio, ולכן אין שליחה כפולה. אם החיבור נותק באמצע, הנמען מסומן "לא ידוע" ולא נשלח אליו שוב.
+- `lib/inbound.ts`: הסרה, הצטרפות והודעות נכנסות.
+- `lib/twilio.ts`: כל הקריאות ל-Twilio.
+- `scripts/schema.sql`: מבנה הנתונים.

@@ -1,0 +1,18 @@
+/* כל צבעי המותג והגופן במקום אחד. שינוי כאן מחליף את המראה של כל האפליקציה. */
+:root {
+  --font: 'Assistant Variable', 'Heebo Variable', system-ui, sans-serif;
+  --bg: #f5f6f6;
+  --surface: #ffffff;
+  --ink: #1b2326;
+  --ink-2: #566268;
+  --line: #dde2e3;
+  --brand: #1f4e63;
+  --brand-ink: #ffffff;
+  --brand-soft: #e6eef1;
+  --series-1: #7fa3b5;
+  --series-2: #1f4e63;
+  --good: #1d7a45; --good-soft: #e4f3ea;
+  --wait: #8a5a00; --wait-soft: #fbf0d9;
+  --bad: #b3352b; --bad-soft: #fbe8e6;
+  --radius: 8px;
+}
